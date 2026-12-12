@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friendo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+        <source src="./assets/background-video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- Background Overlay -->
+<div class="video-overlay"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <nav class="sidebar" aria-label="Main">
+    <strong class="brand">Friendo</strong>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#goals">My Goals</a>
+    <a href="#topics">Topics</a>
+    <a href="#sessions">Study Sessions</a>
+    <a href="#reports">Progress Reports</a>
+    <a href="#settings">Settings</a>
+    <button id="theme-toggle" class="plain" type="button">Switch theme</button>
+  </nav>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section id="dashboard" class="view">
+      <h1 id="welcome"></h1>
+      <p id="today" class="muted"></p>
+      <div id="dash-stats" class="stats"></div>
+      <div class="columns">
+        <div class="card"><h2>Goal progress</h2><div id="dash-goals"></div></div>
+        <div class="card"><h2>Recent sessions</h2><div id="dash-sessions"></div></div>
+      </div>
+    </section>
+
+    <section id="goals" class="view">
+      <h1>My Goals</h1>
+      <form id="goal-form" class="card" novalidate>
+        <input type="hidden" name="id">
+        <label>Title (up to 60 characters)<input name="title"></label>
+        <label>Target date<input type="date" name="targetDate"></label>
+        <label>Status<select name="status"><option>Active</option><option>Paused</option><option>Completed</option></select></label>
+        <label class="wide">Description (optional)<textarea name="description" rows="2"></textarea></label>
+        <p class="error wide"></p>
+        <div class="wide"><button>Save goal</button> <button type="reset" class="plain">Clear</button></div>
+      </form>
+      <div class="filters">
+        <input id="goal-search" type="search" placeholder="Search goals" aria-label="Search goals">
+        <select id="goal-filter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Paused</option><option>Completed</option></select>
+      </div>
+      <div id="goal-list"></div>
+    </section>
+
+    <section id="topics" class="view">
+      <h1>Topics</h1>
+      <form id="topic-form" class="card" novalidate>
+        <input type="hidden" name="id">
+        <label>Learning goal<select name="goalId"></select></label>
+        <label>Topic name<input name="name" maxlength="80"></label>
+        <p class="error wide"></p>
+        <div class="wide"><button>Save topic</button> <button type="reset" class="plain">Clear</button></div>
+      </form>
+      <div class="filters">
+        <input id="topic-search" type="search" placeholder="Search topics" aria-label="Search topics">
+        <select id="topic-filter" aria-label="Filter by completion"><option value="">All topics</option><option value="done">Completed</option><option value="pending">Pending</option></select>
+      </div>
+      <div id="topic-list"></div>
+    </section>
+
+    <section id="sessions" class="view">
+      <h1>Study Sessions</h1>
+      <div class="card timer">
+        <div><h2>Focus timer</h2><output id="timer-display">00:00</output></div>
+        <div><button id="timer-toggle" type="button">Start</button>
+        <button id="timer-use" type="button" class="plain">Use this time</button>
+        <button id="timer-reset" type="button" class="plain">Reset timer</button></div>
+      </div>
+      <form id="session-form" class="card" novalidate>
+        <input type="hidden" name="id">
+        <label>Learning goal<select name="goalId"></select></label>
+        <label>Related topic<select name="topicId"></select></label>
+        <label>Study date<input type="date" name="date"></label>
+        <label>Duration (minutes)<input type="number" name="minutes" min="1" max="1440"></label>
+        <label class="wide">Notes<textarea name="notes" rows="2"></textarea></label>
+        <p class="error wide"></p>
+        <div class="wide"><button>Save session</button> <button type="reset" class="plain">Clear</button></div>
+      </form>
+      <div class="filters">
+        <input id="session-search" type="search" placeholder="Search notes, goals, topics" aria-label="Search sessions">
+        <select id="session-filter" aria-label="Filter by goal"></select>
+        <label>From<input id="session-from" type="date"></label>
+        <label>To<input id="session-to" type="date"></label>
+      </div>
+      <p id="session-total"></p>
+      <div id="session-list"></div>
+    </section>
+
+    <section id="reports" class="view">
+      <h1>Progress Reports</h1>
+      <div id="report-stats" class="stats"></div>
+      <div class="card"><h2>Last 7 days</h2><div id="report-chart" class="chart"></div></div>
+      <div class="card"><h2>Goal completion</h2><div id="report-goals"></div></div>
+      <div class="card"><h2>Study activity history</h2><div id="report-history"></div></div>
+    </section>
+
+    <section id="settings" class="view">
+      <h1>Settings</h1>
+      <form id="settings-form" class="card" novalidate>
+        <label>Display name<input name="displayName" maxlength="40"></label>
+        <label>Email address<input type="email" name="email"></label>
+        <label>Theme<select name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <p class="error wide"></p>
+        <div class="wide"><button>Save settings</button></div>
+      </form>
+      <button id="reset-data" class="danger">Reset all data</button>
+    </section>
+  </main>
+</body>
+</html>

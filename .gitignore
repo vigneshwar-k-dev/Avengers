@@ -1,0 +1,17 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+
+# Java
+target/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

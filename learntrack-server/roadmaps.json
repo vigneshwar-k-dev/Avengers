@@ -1,0 +1,6 @@
+{
+  "Java Developer": ["Basics: Data types", "Basics: Loops", "OOP: Classes and objects", "DSA: Two pointers"],
+  "AI Developer": ["Basics: Python", "Math: Linear algebra", "ML: Regression", "ML: Neural networks"],
+  "Full Stack Developer": ["Frontend: HTML and CSS", "Frontend: JavaScript", "Backend: APIs", "Database: SQL"],
+  "Data Analyst": ["Basics: Excel", "Database: SQL queries", "Python: Pandas", "Visuals: Dashboards"]
+}
